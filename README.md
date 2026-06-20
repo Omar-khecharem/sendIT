@@ -1,44 +1,44 @@
-# 🛡️ Analyse des Systèmes d'Information : Formulaire Web et Protocoles de Communication Client-Serveur
+# 🛡️ Information Systems Analysis: Web Form and Client-Server Communication Protocols
 
-## 📌 Présentation du Projet
-Ce projet a été développé dans un **cadre strictement académique et pédagogique**. Il s'agit d'une étude de cas pratique visant à analyser le comportement des applications web modernes lors de la manipulation de données utilisateur, de la collecte de métadonnées système (*fingerprinting*) et de l'interaction avec des API tierces.
+## 📌 Project Overview
+This project was developed within a **strictly academic and educational framework**. It serves as a practical case study designed to analyze how modern web applications handle user input, collect system metadata (*browser fingerprinting*), and interact with third-party APIs.
 
-L'objectif principal est de modéliser un flux de capture de données et d'étudier les mécanismes de transfert asynchrone (AJAX) afin de sensibiliser aux bonnes pratiques de la cybersécurité et du développement web sécurisé.
+The primary objective is to model a data transmission workflow and study asynchronous transfer mechanisms (AJAX) to raise awareness about cybersecurity best practices and secure web development.
 
 ---
 
-## 🛠️ Stack Technique et Dépendances
+## 🛠️ Technical Stack & Dependencies
 
-Le projet repose sur une architecture légère exclusivement exécutée côté client (*Front-end*) :
+The project relies on a lightweight architecture executed exclusively on the client-side (*Front-end*):
 
-| Technologie / Librairie | Version / Source | Utilisation / Rôle |
+| Technology / Library | Version / Source | Implementation / Role |
 | :--- | :--- | :--- |
-| **HTML5** | Standard W3C | Structuration sémantique de l'interface de connexion. |
-| **Tailwind CSS** | Script CDN | Stylisation responsive et design de l'interface utilisateur. |
-| **JavaScript (ES6+)** | Natif | Manipulation du DOM et logique d'interception des événements. |
-| **Axios** | v1.6.7 (CDN) | Client HTTP basé sur les promesses pour les requêtes asynchrones. |
-| **Ipify API** | Service Externe | Service de géolocalisation réseau pour la récupération de l'IP publique. |
-| **Telegram Bot API** | API REST HTTPS | Passerelle de communication utilisée pour l'envoi des rapports d'activité. |
+| **HTML5** | W3C Standard | Semantic structuring of the login interface. |
+| **Tailwind CSS** | CDN Script | Responsive styling and user interface design. |
+| **JavaScript (ES6+)** | Native | DOM manipulation and event interception logic. |
+| **Axios** | v1.6.7 (CDN) | Promise-based HTTP client for asynchronous requests. |
+| **Ipify API** | External Service | Network geolocation service to fetch the client's public IP. |
+| **Telegram Bot API** | HTTPS REST API | Communication gateway used to transmit activity reports. |
 
 ---
 
-## 🧠 Flux de Fonctionnement (Architecture)
+## 🧠 Operational Workflow (Architecture)
 
-Lors de la soumission du formulaire, le script interrompt le comportement standard du navigateur pour orchestrer la collecte et l'envoi des données :
+Upon form submission, the script intercepts the browser's default behavior to orchestrate data collection and transmission:
 
 ```text
-[Utilisateur] ── Saisie des identifiants ──> 📥 [Soumission du Formulaire]
-                                                       │
-                                            (e.preventDefault)
-                                                       │
-                                                       ▼
-                                            🌐 [Appel API : Ipify]
-                                            (Récupération de l'IP publique)
-                                                       │
-                                                       ▼
-                                            📊 [Collecte des Métadonnées]
-                                            (Navigateur, OS, Résolution)
-                                                       │
-                                                       ▼
-                                            🚀 [Requête POST : Axios]
-                                            (Envoi chiffré HTTPS vers Telegram)
+[User] ── Enters Credentials ──> 📥 [Form Submission]
+                                          │
+                                   (e.preventDefault)
+                                          │
+                                          ▼
+                               🌐 [API Call: Ipify]
+                               (Fetch Public IP Address)
+                                          │
+                                          ▼
+                               📊 [Metadata Collection]
+                               (Browser, OS, Resolution)
+                                          │
+                                          ▼
+                               🚀 [POST Request: Axios]
+                               (Encrypted HTTPS Send to Telegram)
